@@ -1,0 +1,273 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(ellipse at center, #000010 0%, #000000 100%);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: sans-serif;
+    position: relative;
+  }
+  
+  h1{
+    position: absolute;
+    color: #e0ea15;
+    font-size:40px;
+    text-shadow: 3px 4px 10px red;
+    top: 100px;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  #kamal{
+    position: absolute;
+    margin-top: 60%;
+    margin-left: 80%;
+    color: #d4de10;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: 40px;
+    text-shadow: 3px 4px 10px #05c8e6;
+
+} 
+  
+  .stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+  
+  .stars::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: white;
+    box-shadow:
+      10px 20px white, 50px 80px white, 100px 150px white, 130px 120px white,
+      200px 300px white, 400px 250px white, 600px 100px white, 700px 200px white,
+      800px 300px white, 900px 50px white, 950px 400px white, 100px 500px white,
+      300px 600px white, 200px 700px white, 500px 800px white, 1000px 200px white,
+      1200px 600px white, 1100px 100px white, 1300px 400px white, 1250px 300px white,
+      800px 700px white, 1400px 500px white, 1500px 200px white, 1600px 300px white;
+    animation: twinkle 2s infinite ease-in-out alternate;
+    opacity: 0.7;
+  }
+  
+  @keyframes twinkle {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+  }
+  
+  .solar-system {
+    position: relative;
+    width: 1000px;
+    height: 1000px;
+    padding-top:-300px ;
+    z-index: 1;
+  }
+  
+  .sun {
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, #ffdd00, #ff9900);
+    border-radius: 50%;
+    box-shadow: 0 0 100px 40px rgba(255, 204, 0, 0.6);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+  }
+  
+  .orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: rotate infinite linear;
+  }
+  
+  .planet {
+    position: absolute;
+    border-radius: 50%;
+    box-shadow: inset -2px -2px 4px rgba(0, 0, 0, 0.3),
+                0 0 10px rgba(255, 255, 255, 0.3);
+  }
+  
+  
+  .planet::after {
+    content: attr(data-name) " - " attr(data-distance);
+    position: absolute;
+    top: 50%;
+    left: 130%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 0 4px rgba(0,0,0,0.6);
+  }
+  
+  .planet::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: linear-gradient(to left, rgba(255, 255, 255, 0.3), transparent);
+    transform: translateY(-50%) rotate(-60deg);
+    transform-origin: right center;
+    pointer-events: none;
+    z-index: -1;
+  }
+  
+  
+  
+  .mercury-orbit { width: 150px; height: 150px; animation-duration: 10s; }
+  .mercury {
+    width: 10px;
+    height: 10px;
+    background: #b1b1b1;
+    transform: translateX(75px);
+  }
+  .mercury::after { content: "Mercury - 58M km"; }
+  .mercury::before {
+    background: linear-gradient(to left, rgba(169, 169, 169, 0.6), transparent);
+  }
+  
+  .venus-orbit { width: 200px; height: 200px; animation-duration: 18s; }
+  .venus {
+    width: 14px;
+    height: 14px;
+    background: #e6c485;
+    transform: translateX(100px);
+  }
+  .venus::after { content: "Venus - 108M km"; }
+  .venus::before {
+    background: linear-gradient(to left, rgba(255, 204, 153, 0.5), transparent);
+  }
+  
+  .earth-orbit { width: 270px; height: 270px; animation-duration: 30s; }
+  .earth {
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg, #3f87a6, #153259);
+    transform: translateX(135px);
+  }
+  .earth::after { content: "Earth - 150M km"; }
+  .earth::before {
+    background: linear-gradient(to left, rgba(0, 255, 255, 0.5), transparent);
+  }
+  
+  .mars-orbit { width: 340px; height: 340px; animation-duration: 45s; }
+  .mars {
+    width: 14px;
+    height: 14px;
+    background: #c1440e;
+    transform: translateX(170px);
+  }
+  .mars::after { content: "Mars - 228M km"; }
+  .mars::before {
+    background: linear-gradient(to left, rgba(255, 69, 0, 0.5), transparent);
+  }
+  
+  .jupiter-orbit { width: 420px; height: 420px; animation-duration: 60s; }
+  .jupiter {
+    width: 28px;
+    height: 28px;
+    background: #e3b07f;
+    transform: translateX(210px);
+  }
+  .jupiter::after { content: "Jupiter - 778M km"; }
+  .jupiter::before {
+    background: linear-gradient(to left, rgba(255, 204, 153, 0.5), transparent);
+  }
+  
+  .saturn-orbit { width: 500px; height: 500px; animation-duration: 75s; }
+  .saturn {
+    width: 26px;
+    height: 26px;
+    background: #d2b48c;
+    transform: translateX(250px);
+    box-shadow: 0 0 10px rgba(255, 223, 186, 0.6);
+  }
+  .saturn::after { content: "Saturn - 1.4B km"; }
+  .saturn::before {
+    background: linear-gradient(to left, rgba(222, 184, 135, 0.5), transparent);
+  }
+  
+  .uranus-orbit { width: 580px; height: 580px; animation-duration: 90s; }
+  .uranus {
+    width: 20px;
+    height: 20px;
+    background: #8fd3f4;
+    transform: translateX(290px);
+  }
+  .uranus::after { content: "Uranus - 2.9B km"; }
+  .uranus::before {
+    background: linear-gradient(to left, rgba(173, 216, 230, 0.5), transparent);
+  }
+  
+  .neptune-orbit { width: 660px; height: 660px; animation-duration: 110s; }
+  .neptune {
+    width: 20px;
+    height: 20px;
+    background: #4169e1;
+    transform: translateX(330px);
+  }
+  .neptune::after { content: "Neptune - 4.5B km"; }
+  .neptune::before {
+    background: linear-gradient(to left, rgba(65, 105, 225, 0.5), transparent);
+  }
+  
+  /* Moon around Earth */
+  .moon-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    border: 1px dotted rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: rotate-moon 3s linear infinite;
+  }
+  .moon {
+    width: 6px;
+    height: 6px;
+    background: lightgray;
+    border-radius: 50%;
+    transform: translateX(20px);
+    position: absolute;
+  }
+  .moon::after {
+    content: "Moon";
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: white;
+    background: rgba(0,0,0,0.5);
+    padding: 2px 4px;
+    border-radius: 3px;
+  }
+  
+  @keyframes rotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+  @keyframes rotate-moon {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
